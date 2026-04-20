@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@layer components {
+
+    .bg-primary{
+        @apply bg-[#FFFFFF];
+    }
+
+    .bg-secondary{
+        @apply bg-[#F3F3F3];
+    }
+
+    .bg-danger{
+        @apply border-[#000000];
+    }
+
+    .border-rounded{
+        @apply rounded-lg;
+    }
+
+    .border-colour{
+        @apply border-[#E5E5E5];
+    }
+
+    .btn-shadow{
+        @apply shadow-sm;
+    }
+
+    .text-light-grey{
+        @apply text-[#9B9B9B];
+    }
+
+    .text-blackish{
+        @apply text-[#252525];
+    }
+
+    .text-light-black{
+        @apply text-[#1A1A1A];
+    }
+
+    .btn {
+        @apply hover:bg-[#F6F6F6] py-3 w-18;
+    }
+
+    .btn-primary {
+        @apply bg-[#005A9E] hover:bg-[#196AA7] text-[#FFFFFF] py-3 w-18 text-lg;
+    }
+}

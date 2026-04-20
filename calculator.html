@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+    <html lang="en"> 
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Calculator</title>
+        <link rel="stylesheet" href="./src/output.css"> 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </head>
+    <body onkeydown="handleKey(event)">
+
+        <!-- ----- Started the main container ----- -->
+        <div class="grid min-h-screen justify-center py-4 bg-primary">
+            <div class="border-2 bg-danger h-131">
+                
+                <!-- ----- Started the navbar ----- -->
+                <nav class="grid bg-secondary pt-1">
+                    <div class="flex items-center justify-between h-8 px-3 bg-secondary">
+                        <div class="flex items-center space-x-4">  
+                            <p id="menuBtn" class="text-light-grey hover:bg-[#E5E5E5] px-3 py-1 border-rounded">
+                                <i class="fa-solid fa-bars inline-block scale-y-75"></i>
+                            </p>
+                            <p class="text-light-black text-[20px] font-medium">Standard</p>
+                            <p class="text-light-grey hover:bg-[#E5E5E5] px-2 py-1 border-rounded">
+                                <i class="fas fa-external-link-alt inline-block scale-y-70 scale-x-70"></i>
+                            </p>
+                        </div>
+                        <div id="historyBtn" class="flex items-center">  
+                            <p class="text-light-black text-[14px] hover:bg-[#E5E5E5] px-2 py-1 border-rounded">
+                                <i class="fa-solid fa-clock-rotate-left inline-block scale-y-100 scale-x-100"></i>
+                            </p>
+                        </div> 
+                    </div>
+                </nav>
+                <!-- ----- Ended the navbar ----- -->
+
+                <!-- ----- Started the mobileMenu humbugger ----- -->
+                <div id="mobileMenu" class="hidden flex-col w-64 fixed">
+                    <div class="bg-[#E5E5E5] space-y-2 px-2 py-2 rounded-r-lg">
+                        <div class="px-5">
+                            <p class="text-[#585858] text-[16px] font-medium py-2">Calculator</p>
+                            <div>
+                                <a href="" class="inline-flex gap-4 pb-2 items-center">
+                                    <p><i class="fa-solid fa-calculator"></i></p>
+                                    <span class="text-[14px] text-blackish pl-1">Standard</span>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="" class="inline-flex gap-4 pb-2 items-center">
+                                    <p><i class="fa-solid fa-flask"></i></p>
+                                    <span class="text-[14px] text-blackish pl-1">Scientific</span>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="" class="inline-flex gap-4 pb-2 items-center">
+                                    <p><i class="fa-solid fa-chart-bar"></i></p>
+                                    <span class="text-[14px] text-blackish pl-1">Graphing</span>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="" class="inline-flex gap-4 pb-2 items-center">
+                                    <p><i class="fa-solid fa-code"></i></p>
+                                    <span class="text-[14px] text-blackish">Programmer</span>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="" class="inline-flex gap-4 pb-2 items-center">
+                                    <p><i class="fa-solid fa-calendar"></i></p>
+                                    <span class="text-[14px] text-blackish pl-1">Date calculation</span>
+                                </a>
+                            </div>
+                            <p class="text-[#585858] text-[16px] font-medium py-2">Converter</p>
+                            <div>
+                                <a href="" class="inline-flex gap-4 pb-2 items-center">
+                                    <p><i class="fa-solid fa-bowling-ball"></i></p>
+                                    <span class="text-[14px] text-blackish pl-1">Currency</span>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="" class="inline-flex gap-4 pb-2 items-center">
+                                    <p><i class="fa-solid fa-box"></i></p>
+                                    <span class="text-[14px] text-blackish pl-1">Volume</span>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="" class="inline-flex gap-4 pb-2 items-center">
+                                    <p><i class="fa-solid fa-ruler"></i></p>
+                                    <span class="text-[14px] text-blackish pl-1">Length</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="border-t-2 border-[#D8D8D8] pt-3">
+                            <a href="" class="inline-flex gap-4 pb-2 items-center px-5">
+                                <p><i class="fa-solid fa-gear"></i></p>
+                                <span class="text-[14px] text-blackish pl-1">Settings</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- ----- Ended the mobileMenu humbugger ----- -->
+
+                <!-- ----- Started the main display box ----- -->
+                <div class="grid bg-secondary">
+                    <div class="flex flex-col pt-8 pb-3 px-4.5 h-32 font-medium text-[46px] items-end">
+                        <div id="expressionDisplay" class="text-[#6F6F6F] text-[12px] h-4"></div>
+                        <div id="currentDisplay" class="fixed text-[#000000]">0</div>
+                    </div>     
+                </div>
+                <!-- ----- Ended the main display box ----- -->
+
+                <!-- ----- Started the button key ----- -->
+                <div class="grid bg-secondary">
+                    <div class="flex items-center justify-between px-5">
+                        <button class="text-light-grey text-[13px]">MC</button>
+                        <button class="text-light-grey text-[13px]">MR</button>
+                        <button class="text-light-black text-[13px] hover:bg-[#E5E5E5] px-3 py-1 border-rounded">M+</button>
+                        <button class="text-light-black text-[13px] hover:bg-[#E5E5E5] px-3 py-1 border-rounded">M-</button>
+                        <button class="text-light-black text-[13px] hover:bg-[#E5E5E5] px-3 py-1 border-rounded">MS</button>
+                        <button class="text-light-grey text-[13px]">M<i class="fa-solid fa-angle-down"></i></button>
+                    </div>
+                    <div class="flex flex-col space-y-1 py-2 px-2.5">
+                        <div class="flex space-x-1">
+                            <button onclick="percentage()" class="btn bg-primary border-rounded border-colour btn-shadow">%</button>
+                            <button onclick="clearCalc()" class="btn bg-primary border-rounded border-colour btn-shadow">CE</button>
+                            <button onclick="clearCalc()" class="btn bg-primary border-rounded border-colour btn-shadow">C</button>
+                            <button onclick="backspace()" class="btn bg-primary border-rounded border-colour btn-shadow">⌫</button>
+                        </div>
+                        <div class="flex space-x-1">
+                            <button onclick="shownum('1/x')" class="btn bg-primary border-rounded border-colour btn-shadow">1/x</button>
+                            <button onclick="shownum('x²')" class="btn bg-primary border-rounded border-colour btn-shadow">x²</button>
+                            <button onclick="shownum('√x')" class="btn bg-primary border-rounded border-colour btn-shadow">√x</button>
+                            <button onclick="enterOperator('/')" class="btn bg-primary border-rounded border-colour btn-shadow">/</button>
+                        </div>
+                        <div class="flex space-x-1">
+                            <button onclick="shownum('7')" class="btn bg-primary border-rounded border-colour btn-shadow">7</button>
+                            <button onclick="shownum('8')" class="btn bg-primary border-rounded border-colour btn-shadow">8</button>
+                            <button onclick="shownum('9')" class="btn bg-primary border-rounded border-colour btn-shadow">9</button>
+                            <button onclick="enterOperator('*')" class="btn bg-primary border-rounded border-colour btn-shadow">*</button>
+                        </div>
+                        <div class="flex space-x-1">
+                            <button onclick="shownum('4')" class="btn bg-primary border-rounded border-colour btn-shadow">4</button>
+                            <button onclick="shownum('5')" class="btn bg-primary border-rounded border-colour btn-shadow">5</button>
+                            <button onclick="shownum('6')" class="btn bg-primary border-rounded border-colour btn-shadow">6</button>
+                            <button onclick="enterOperator('-')" class="btn bg-primary border-rounded border-colour btn-shadow">-</button>
+                        </div>
+                        <div class="flex space-x-1">
+                            <button onclick="shownum('1')" class="btn bg-primary border-rounded border-colour btn-shadow">1</button>
+                            <button onclick="shownum('2')" class="btn bg-primary border-rounded border-colour btn-shadow">2</button>
+                            <button onclick="shownum('3')" class="btn bg-primary border-rounded border-colour btn-shadow">3</button>
+                            <button onclick="enterOperator('+')" class="btn bg-primary border-rounded border-colour btn-shadow">+</button>
+                        </div>
+                        <div class="flex space-x-1">
+                            <button onclick="shownum('±')" class="btn bg-primary border-rounded border-colour btn-shadow">±</button>
+                            <button onclick="shownum('0')" class="btn bg-primary border-rounded border-colour btn-shadow">0</button>
+                            <button onclick="shownum('.')" class="btn bg-primary border-rounded border-colour btn-shadow">.</button>
+                            <button onclick="enterOperator('=')" class="btn-primary border-rounded border-colour btn-shadow">=</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- ----- Ended the button key ----- -->
+
+            </div>
+        </div>
+        <!-- ----- Ended the main container ----- -->
+        
+        <!-- ----- Started the humbugger script ----- -->
+        <script>
+            const menuBtn = document.getElementById("menuBtn");
+            const mobileMenu = document.getElementById("mobileMenu");
+
+            menuBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+        </script>
+        <!-- ----- Ended the humbugger script ----- -->
+
+        <!-- ----- Started the calculation script ----- -->
+        <script>
+            /* ----- Started the expression display ----- */
+            const expressionDisplay = document.getElementById("expressionDisplay");
+            /* ----- Ended the expression display ----- */
+
+            /* ----- Started the Declaration of varible ----- */
+            let num1 = "";
+            let num2 = "";
+            let operator = "";
+
+            /* ----- Started the update function ----- */
+            function updateExpression() {
+                if (!operator) {
+                    expressionDisplay.innerText = "";
+                } 
+                else if (operator && !num2) {
+                    expressionDisplay.innerText = `${num1} ${operator}`;
+                } 
+                else {
+                    expressionDisplay.innerText = `${num1} ${operator} ${num2}`;
+                }
+            }
+            /* ----- Ended the update function ----- */
+
+            /* ----- Started the number showing function ----- */
+            function shownum(num) {
+                if (num === "") return;
+                else {
+                    if (operator === "") {
+                        if (num1.length >= 16) return;
+                        num1 += num;
+                    } else {
+                        if (num2.length >= 16) return;
+                        num2 += num;
+                    }
+                }
+                printHtml(operator === "" ? num1 : num2);
+                updateExpression();
+
+            }
+            /* ----- Ended the number showing function ----- */
+
+            /* ----- Started the operator selecting function ----- */
+            function enterOperator(op) {
+                if (op === "=") {
+                    if (!num1 || !operator || !num2){
+                        printHtml("Error");
+                        return;  
+                    } 
+
+                    let result = 0;
+                    if (operator === "+") 
+                        result = Number(num1) + Number(num2);
+                    else if (operator === "-") 
+                        result = Number(num1) - Number(num2);
+                    else if (operator === "*") 
+                        result = Number(num1) * Number(num2);
+                    else if (operator === "/") 
+                        result = Number(num1) / Number(num2);
+
+                    expressionDisplay.innerText = `${num1} ${operator} ${num2} =`;
+
+                    printHtml(result);
+                    num1 = String(result);
+                    num2 = "";
+                    operator = "";
+                    return;
+                }
+
+                if (num1 && operator && num2) {
+                    let result = 0;
+                    if (operator === "+")
+                        result = Number(num1) + Number(num2);
+                    else if (operator === "-")
+                        result = Number(num1) - Number(num2);
+                    else if (operator === "*")
+                        result = Number(num1) * Number(num2);
+                    else if (operator === "/")
+                        result = Number(num1) / Number(num2);
+
+                    printHtml(result);
+                    num1 = String(result);
+                    num2 = "";
+                    operator = ""; 
+                }
+                operator = op;
+                updateExpression();
+            }
+            /* ----- Ended the operator selecting function ----- */
+
+            /* ----- Started the clear function ----- */
+            function clearCalc() {
+                num1 = "";
+                num2 = "";
+                operator = "";
+                printHtml("0");
+                expressionDisplay.innerText = "";
+            }
+            /* ----- Ended the clear function ----- */
+
+            /* ----- Started the backspace function ----- */
+            function backspace() {
+                if (operator === "") {
+                    num1 = num1.slice(0, -1);
+                    printHtml(num1 || "0");
+                } 
+                else if (num2 === "") {
+                    operator = operator.slice(0, -1);
+                    printHtml(operator || "");
+                }
+                else {
+                    num2 = num2.slice(0, -1);
+                    printHtml(num2 || "0");
+                }
+                updateExpression();
+            }
+            /* ----- Ended the backspace function ----- */
+
+            /* ----- Started the percentage function ----- */
+            function percentage() {
+                if (operator === "") {
+                    if (num1) {
+                        num1 = Number(num1) / 100;
+                        printHtml(num1);
+                    }
+                }
+                else if (num2) {
+                    let result = Number(num1) * Number(num2) / 100;
+                    num2 =(result);
+                    printHtml(num2);
+                }
+                updateExpression();
+            }
+            /* ----- Ended the percentage function ----- */
+                
+            /* ----- Started the showing display ----- */
+            function printHtml(txt = "0") {
+                const display = document.getElementById('currentDisplay');
+                const value = String(txt);
+                display.innerHTML = value;
+
+                if (value.length <= 10){
+                    display.style.fontSize = "46px";
+                }
+                else{
+                    display.style.fontSize = "30px";
+                    display.style.paddingTop = "10px";
+                }
+            }
+            /* ----- Ended the showing display ----- */
+
+            /* ----- Started the handlekey function ----- */
+            function handleKey(event) {
+                const key = event.key;
+                
+                if (!isNaN(key)) shownum(key);
+                else if (key === "+") enterOperator("+");
+                else if (key === "-") enterOperator("-");
+                else if (key === "*") enterOperator("*");
+                else if (key === "/") enterOperator("/");
+                else if (key === "%") percentage();
+                else if (key === "Enter") enterOperator("=");
+                else if (key === "Backspace") backspace();
+                else if (key === "Escape") clearCalc();
+                else if (key === ".") shownum(".");
+            }
+            /* ----- Ended the handlekey function ----- */
+        </script>
+        <!-- ----- Ended the calculation script ----- -->
+
+    </body>
+</html>
