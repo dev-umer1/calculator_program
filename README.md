@@ -1,4 +1,4 @@
-# Calculator Program
+# Calculator
 
 This is a simple calculator project that I built using HTML, Tailwind CSS, and JavaScript.
 
